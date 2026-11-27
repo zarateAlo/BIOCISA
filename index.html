@@ -131,30 +131,17 @@
   <div id="qr-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-300 max-w-md w-full p-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h2 class="text-sm font-bold text-slate-900">Código QR para Compartir Simulación 3D</h2>
+        <h2 class="text-sm font-bold text-slate-900">Compartir Simulación Interactiva BIOCISA</h2>
         <button onclick="closeQrModal()" class="text-slate-500 hover:text-slate-900 font-bold px-2 py-0.5 rounded">✕</button>
       </div>
 
       <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-        Como este archivo está en vista previa local, sube <code class="bg-slate-100 px-1 py-0.5 rounded font-mono">biocisa_simulacion_3d.html</code> a un alojamiento gratuito (como <strong>GitHub Pages</strong>, <strong>Netlify Drop</strong> o <strong>Vercel</strong>), pega aquí la URL pública y descarga tu QR listo para tu lona o exposición:
+        Escanea este código QR desde cualquier dispositivo móvil para abrir e interactuar con el prototipo 3D de <strong>BIOCISA</strong>:
       </p>
-
-      <div class="mt-3">
-        <label for="qr-url-input" class="block text-[11px] font-bold text-slate-700 mb-1">Enlace web (URL) de la simulación:</label>
-        <div class="flex gap-2">
-          <input id="qr-url-input" type="url" value="https://zaratealo.github.io/BIOCISA/" placeholder="https://zaratealo.github.io/BIOCISA/" class="flex-1 text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-600" />
-          <button onclick="generateQrCode()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
-            Generar
-          </button>
-        </div>
-        <p id="qr-warning" class="text-[11px] text-emerald-700 mt-1.5 hidden">
-          ✓ Enlace de GitHub Pages listo para compartir.
-        </p>
-      </div>
 
       <div class="mt-4 flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-xl p-4">
         <div id="qr-code-box" class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm"></div>
-        <span id="qr-caption" class="text-[11px] text-slate-500 mt-2 text-center break-all max-w-xs"></span>
+        <span id="qr-caption" class="text-[11px] font-medium text-slate-600 mt-2 text-center break-all max-w-xs"></span>
       </div>
 
       <div class="mt-4 flex justify-end gap-2">
@@ -1300,21 +1287,11 @@
     // GENERADOR DE CÓDIGO QR PARA COMPARTIR
     // =========================================================================
     let qrInstance = null;
+    const PUBLIC_SIM_URL = 'https://zaratealo.github.io/BIOCISA/';
 
     window.openQrModal = function() {
       const modal = document.getElementById('qr-modal');
-      const input = document.getElementById('qr-url-input');
-      const warning = document.getElementById('qr-warning');
       modal.classList.remove('hidden');
-
-      const currentUrl = window.location.href;
-      const isPublicHttp = /^https?:\/\/(?!localhost|127\.0\.0\.1)/i.test(currentUrl);
-      if (isPublicHttp) {
-        input.value = currentUrl;
-      } else if (!input.value) {
-        input.value = 'https://zaratealo.github.io/BIOCISA/';
-      }
-      warning.classList.remove('hidden');
       generateQrCode();
     };
 
@@ -1325,7 +1302,8 @@
     window.generateQrCode = function() {
       const box = document.getElementById('qr-code-box');
       const caption = document.getElementById('qr-caption');
-      const url = document.getElementById('qr-url-input').value.trim() || 'https://zaratealo.github.io/BIOCISA/';
+      const currentUrl = window.location.href;
+      const url = /^https?:\/\/(?!localhost|127\.0\.0\.1)/i.test(currentUrl) ? currentUrl : PUBLIC_SIM_URL;
       box.innerHTML = '';
       if (typeof QRCode !== 'undefined') {
         qrInstance = new QRCode(box, {
