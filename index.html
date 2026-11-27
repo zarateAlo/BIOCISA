@@ -107,7 +107,7 @@
           </h1>
         </div>
         <p class="text-xs text-slate-600 mt-0.5">
-          Arduino Nano · Cucharón con servomotor · Sensor capacitivo · 2 IR de nivel · 3 reguladores (batería + enchufe) · Ultrasónico
+          Arduino Mega · Cucharón con servomotor · Sensor capacitivo · 2 IR de nivel · 3 reguladores (batería + enchufe) · Ultrasónico
         </p>
       </div>
 
@@ -170,7 +170,7 @@
             Recinto y Servo
           </button>
           <button onclick="setCam('circuit')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300">
-            Circuito (Arduino Nano)
+            Circuito (Arduino Mega)
           </button>
           <button onclick="setCam('bins')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300">
             Botes y Sensores IR
@@ -294,11 +294,11 @@
           </div>
         </div>
 
-        <!-- Monitor serial estilo Arduino Nano -->
+        <!-- Monitor serial estilo Arduino Mega -->
         <div class="flex-1 flex flex-col min-h-[120px]">
-          <div class="text-[11px] font-bold text-slate-700 mb-1">Monitor Serial Arduino Nano</div>
+          <div class="text-[11px] font-bold text-slate-700 mb-1">Monitor Serial Arduino Mega</div>
           <div id="serial-log" class="flex-1 bg-slate-900 text-emerald-300 font-mono text-[11px] p-2.5 rounded-lg overflow-y-auto space-y-1 max-h-40">
-            <div>[BOOT] Arduino Nano listo. 3 reguladores activos (1 batería + 2 enchufe).</div>
+            <div>[BOOT] Arduino Mega listo. 3 reguladores activos (1 batería + 2 enchufe).</div>
             <div>[SLEEP] Modo ahorro activo. Esperando usuario en sensor ultrasónico...</div>
           </div>
         </div>
@@ -309,28 +309,28 @@
         <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200">
           <h2 class="font-bold text-slate-900 text-sm">Pasos para el Armado del Circuito de BIOCISA</h2>
           <p class="text-slate-600 mt-0.5">
-            Componentes: Arduino Nano, sensor capacitivo, sensores infrarrojos (IR), jumpers, 3 reguladores de energía (1 en batería para el sensor + 2 conectados al enchufe), servomotor del cucharón y sensor ultrasónico frontal.
+            Componentes: Arduino Mega, sensor capacitivo, sensores infrarrojos (IR), jumpers, 3 reguladores de energía (1 en batería para el sensor + 2 conectados al enchufe), servomotor del cucharón y sensor ultrasónico frontal.
           </p>
         </div>
 
         <div class="p-2.5 rounded-lg border border-slate-200">
           <div class="font-bold text-slate-900">1. Etapa de alimentación con 3 reguladores de energía</div>
           <p class="mt-1 leading-relaxed">
-            Conecta el <strong>Regulador 1 a la batería</strong> para suministrar energía estable y dedicada al <strong>sensor capacitivo</strong>. Conecta los <strong>Reguladores 2 y 3 al enchufe</strong> de corriente eléctrica para alimentar de forma independiente al <strong>Arduino Nano</strong>, los sensores (ultrasónico e IR) y la línea de potencia del <strong>servomotor</strong>, uniendo todas las tierras (<code>GND</code>) mediante <strong>jumpers</strong>.
+            Conecta el <strong>Regulador 1 a la batería</strong> para suministrar energía estable y dedicada al <strong>sensor capacitivo</strong>. Conecta los <strong>Reguladores 2 y 3 al enchufe</strong> de corriente eléctrica para alimentar de forma independiente al <strong>Arduino Mega</strong>, los sensores (ultrasónico e IR) y la línea de potencia del <strong>servomotor</strong>, uniendo todas las tierras (<code>GND</code>) mediante <strong>jumpers</strong>.
           </p>
         </div>
 
         <div class="p-2.5 rounded-lg border border-slate-200">
-          <div class="font-bold text-slate-900">2. Arduino Nano como cerebro del sistema</div>
+          <div class="font-bold text-slate-900">2. Arduino Mega como cerebro del sistema</div>
           <p class="mt-1 leading-relaxed">
-            Coloca el <strong>Arduino Nano</strong> en la placa de conexiones e interconecta con <strong>jumpers</strong> las entradas de los sensores (ultrasónico, capacitivo e infrarrojos) y la salida PWM hacia el servomotor.
+            Coloca el <strong>Arduino Mega</strong> en la placa de conexiones e interconecta con <strong>jumpers</strong> las entradas de los sensores (ultrasónico, capacitivo e infrarrojos) y la salida PWM hacia el servomotor.
           </p>
         </div>
 
         <div class="p-2.5 rounded-lg border border-slate-200">
           <div class="font-bold text-slate-900">3. Sensor ultrasónico frontal (llegada del usuario)</div>
           <p class="mt-1 leading-relaxed">
-            Instala el <strong>sensor ultrasónico</strong> al frente del contenedor. Cuando detecta que el usuario ha llegado y va a introducir la basura, envía la señal al <strong>Arduino Nano</strong> para activar el sistema y ahorrar energía mientras no hay nadie.
+            Instala el <strong>sensor ultrasónico</strong> al frente del contenedor. Cuando detecta que el usuario ha llegado y va a introducir la basura, envía la señal al <strong>Arduino Mega</strong> para activar el sistema y ahorrar energía mientras no hay nadie.
           </p>
         </div>
 
@@ -344,7 +344,7 @@
         <div class="p-2.5 rounded-lg border border-slate-200">
           <div class="font-bold text-slate-900">5. Sensores infrarrojos (IR) de nivel de llenado</div>
           <p class="mt-1 leading-relaxed">
-            Coloca un <strong>sensor infrarrojo</strong> en la parte superior interna de cada depósito (<strong>Latas</strong> y <strong>Residuos Orgánicos</strong>) conectado con jumpers al Arduino Nano para detectar cuando el contenedor alcanza su nivel máximo de llenado.
+            Coloca un <strong>sensor infrarrojo</strong> en la parte superior interna de cada depósito (<strong>Latas</strong> y <strong>Residuos Orgánicos</strong>) conectado con jumpers al Arduino Mega para detectar cuando el contenedor alcanza su nivel máximo de llenado.
           </p>
         </div>
       </div>
@@ -357,44 +357,46 @@
     // =========================================================================
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf1f5f9);
 
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.05, 50);
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
+      0.05,
+      100
+    );
+
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
     renderer.shadowMap.enabled = true;
-    container.insertBefore(renderer.domElement, container.firstChild);
+    container.appendChild(renderer.domElement);
 
-    // Iluminación limpia de estudio/taller
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.78);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.72);
-    dirLight.position.set(2.5, 4.0, 3.0);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+    dirLight.position.set(2.2, 3.4, 2.5);
     dirLight.castShadow = true;
     scene.add(dirLight);
 
-    const backLight = new THREE.DirectionalLight(0xdbeafe, 0.4);
-    backLight.position.set(-2.5, 2.0, -3.0);
-    scene.add(backLight);
+    const fillLight = new THREE.DirectionalLight(0xbae6fd, 0.4);
+    fillLight.position.set(-2.0, 1.5, -1.8);
+    scene.add(fillLight);
 
-    // Piso de referencia
-    const floorGrid = new THREE.GridHelper(3.0, 15, 0x94a3b8, 0xcbd5e1);
-    scene.add(floorGrid);
+    const gridHelper = new THREE.GridHelper(3.2, 16, 0xcbd5e1, 0xe2e8f0);
+    scene.add(gridHelper);
 
-    // =========================================================================
-    // DIMENSIONES Y ESTRUCTURA DE BIOCISA (1.20m x 0.70m x 0.70m)
-    // =========================================================================
+    // Dimensiones escaladas del prototipo BIOCISA (1.20m x 0.70m x 0.70m -> escala visual 1.28m alto)
     const W = 0.70;
-    const H = 1.20;
+    const H = 1.28;
     const D = 0.70;
 
     const bot = new THREE.Group();
     scene.add(bot);
 
-    // Materiales base
-    const frameMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4, roughness: 0.5 });
-    const woodMat = new THREE.MeshStandardMaterial({ color: 0xd6b892, roughness: 0.75 });
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.45, roughness: 0.4 });
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0xd6b88c, roughness: 0.75 });
     const acrylicMat = new THREE.MeshPhysicalMaterial({
       color: 0xe2e8f0,
       transparent: true,
@@ -679,11 +681,11 @@
     bot.add(capSensor);
 
     // =========================================================================
-    // TABLERO ELECTRÓNICO (ARDUINO NANO, 3 REGULADORES, BATERÍA, ENCHUFE Y JUMPERS)
+    // TABLERO ELECTRÓNICO (ARDUINO MEGA, 3 REGULADORES, BATERÍA, ENCHUFE Y JUMPERS)
     // =========================================================================
     const panelZ = -D / 2 + 0.02;
 
-    // Mini protoboard / base de conexiones con Arduino Nano
+    // Mini protoboard / base de conexiones con Arduino Mega
     const protoboard = new THREE.Mesh(
       new THREE.BoxGeometry(0.14, 0.052, 0.008),
       new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
@@ -691,27 +693,41 @@
     protoboard.position.set(-0.08, 0.99, panelZ + 0.004);
     bot.add(protoboard);
 
-    // Arduino Nano (cerebro del sistema)
-    const arduinoNano = new THREE.Mesh(
-      new THREE.BoxGeometry(0.045, 0.019, 0.007),
+    // Arduino Mega (cerebro del sistema, placa más amplia y cabezales de pines)
+    const arduinoMega = new THREE.Mesh(
+      new THREE.BoxGeometry(0.058, 0.024, 0.007),
       new THREE.MeshStandardMaterial({ color: 0x0284c7 })
     );
-    arduinoNano.position.set(-0.08, 0.99, panelZ + 0.011);
-    bot.add(arduinoNano);
+    arduinoMega.position.set(-0.08, 0.99, panelZ + 0.011);
+    bot.add(arduinoMega);
 
-    const nanoChip = new THREE.Mesh(
-      new THREE.BoxGeometry(0.011, 0.011, 0.003),
+    const megaHeaderTop = new THREE.Mesh(
+      new THREE.BoxGeometry(0.052, 0.004, 0.004),
       new THREE.MeshStandardMaterial({ color: 0x0f172a })
     );
-    nanoChip.position.set(-0.08, 0.99, panelZ + 0.015);
-    bot.add(nanoChip);
+    megaHeaderTop.position.set(-0.08, 0.999, panelZ + 0.015);
+    bot.add(megaHeaderTop);
 
-    const nanoLed = new THREE.Mesh(
+    const megaHeaderBottom = new THREE.Mesh(
+      new THREE.BoxGeometry(0.052, 0.004, 0.004),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a })
+    );
+    megaHeaderBottom.position.set(-0.08, 0.981, panelZ + 0.015);
+    bot.add(megaHeaderBottom);
+
+    const megaChip = new THREE.Mesh(
+      new THREE.BoxGeometry(0.014, 0.014, 0.003),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a })
+    );
+    megaChip.position.set(-0.08, 0.99, panelZ + 0.015);
+    bot.add(megaChip);
+
+    const megaLed = new THREE.Mesh(
       new THREE.SphereGeometry(0.0028, 8, 8),
       new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 0.9 })
     );
-    nanoLed.position.set(-0.062, 0.994, panelZ + 0.015);
-    bot.add(nanoLed);
+    megaLed.position.set(-0.056, 0.994, panelZ + 0.015);
+    bot.add(megaLed);
 
     // Helper para crear cada uno de los 3 reguladores de energía
     function createRegulator(x, y, accentColor) {
@@ -772,7 +788,7 @@
     plugGroup.position.set(0.08, 0.81, panelZ + 0.013);
     bot.add(plugGroup);
 
-    // Jumpers de colores conectando batería, enchufe, 3 reguladores, Arduino Nano y sensores
+    // Jumpers de colores conectando batería, enchufe, 3 reguladores, Arduino Mega y sensores
     function addWire(points, colorHex) {
       const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(p[0], p[1], p[2])));
       const geo = new THREE.TubeGeometry(curve, 16, 0.0022, 6, false);
@@ -785,12 +801,12 @@
     addWire([[-0.09, 0.826, panelZ + 0.012], [-0.09, 0.868, panelZ + 0.008]], 0x1e293b);
     addWire([[-0.10, 0.88, panelZ + 0.008], [-0.15, 0.91, -0.10], [-0.15, 0.92, scoopZ]], 0x10b981);
 
-    // Enchufe -> Reguladores 2 y 3 -> Arduino Nano y Servomotor
+    // Enchufe -> Reguladores 2 y 3 -> Arduino Mega y Servomotor
     addWire([[0.07, 0.831, panelZ + 0.013], [0.07, 0.91, panelZ + 0.008], [0.07, 0.98, panelZ + 0.008]], 0xef4444);
     addWire([[0.09, 0.831, panelZ + 0.013], [0.09, 0.91, panelZ + 0.008], [0.09, 0.98, panelZ + 0.008]], 0x1e293b);
     addWire([[0.055, 0.99, panelZ + 0.008], [-0.01, 0.99, panelZ + 0.012]], 0xf59e0b);
     addWire([[0.055, 0.92, panelZ + 0.008], [0.0, 0.86, -0.14], [0.0, 0.86, scoopZ - 0.10]], 0x3b82f6);
-    // Jumpers de señales desde Arduino Nano
+    // Jumpers de señales desde Arduino Mega
     addWire([[-0.08, 0.98, panelZ + 0.012], [-0.12, 0.95, -0.10], [-0.15, 0.93, scoopZ]], 0xa855f7);
     addWire([[-0.06, 0.98, panelZ + 0.012], [0.0, 1.00, 0.10], [0.0, 1.00, 0.34]], 0x06b6d4);
 
@@ -803,7 +819,7 @@
       { key: 'scoop', label: 'Cucharón + Servomotor', pos: new THREE.Vector3(0, 0.85, 0.14) },
       { key: 'capSensor', label: 'Recinto: Sensor Capacitivo', pos: new THREE.Vector3(-0.15, 0.95, 0.04) },
       { key: 'irBins', label: '2 Sensores IR (Nivel)', pos: new THREE.Vector3(0.18, 0.64, 0.05) },
-      { key: 'arduinoNano', label: 'Arduino Nano + Jumpers', pos: new THREE.Vector3(-0.08, 1.03, -0.33) },
+      { key: 'arduinoMega', label: 'Arduino Mega + Jumpers', pos: new THREE.Vector3(-0.08, 1.03, -0.33) },
       { key: 'regBattery', label: 'Regulador 1 + Batería', pos: new THREE.Vector3(-0.08, 0.83, -0.33) },
       { key: 'regPlug', label: '2 Reguladores + Enchufe', pos: new THREE.Vector3(0.08, 0.89, -0.33) }
     ];
@@ -825,8 +841,8 @@
         title: 'Sensores Infrarrojos (IR) de Nivel de Llenado',
         info: 'Ubicados en la parte superior interna de los 2 contenedores (Latas y Residuos Orgánicos). Detectan el nivel de llenado cuando los residuos alcanzan la altura límite.'
       },
-      arduinoNano: {
-        title: 'Arduino Nano (Cerebro del Sistema) + Jumpers',
+      arduinoMega: {
+        title: 'Arduino Mega (Cerebro del Sistema) + Jumpers',
         info: 'Microcontrolador principal conectado mediante jumpers a los sensores (ultrasónico, capacitivo e infrarrojos) y al servomotor del cucharón.'
       },
       regBattery: {
@@ -835,7 +851,7 @@
       },
       regPlug: {
         title: '2 Reguladores de Energía + Enchufe de Corriente',
-        info: 'Dos reguladores conectados al enchufe que alimentan de forma segura y estable al Arduino Nano, los sensores infrarrojos/ultrasónico y el servomotor.'
+        info: 'Dos reguladores conectados al enchufe que alimentan de forma segura y estable al Arduino Mega, los sensores infrarrojos/ultrasónico y el servomotor.'
       }
     };
 
@@ -1018,7 +1034,7 @@
         dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse';
         title.textContent = 'SISTEMA ACTIVO';
         title.className = 'text-xs font-bold text-emerald-900';
-        sub.textContent = 'Arduino Nano y sensores activos';
+        sub.textContent = 'Arduino Mega y sensores activos';
         document.getElementById('live-ultra').textContent = 'Usuario detectado (28 cm)';
         ultraWave.material.opacity = 0.28;
       } else {
@@ -1047,7 +1063,7 @@
     window.simulateUltrasonicWake = function() {
       if (!isAwake) {
         setAwakeState(true);
-        logSerial('[ULTRA] Usuario detectado (< 40cm) -> Activando Arduino Nano.');
+        logSerial('[ULTRA] Usuario detectado (< 40cm) -> Activando Arduino Mega.');
       } else {
         logSerial('[ULTRA] Usuario presente -> Temporizador reiniciado.');
       }
